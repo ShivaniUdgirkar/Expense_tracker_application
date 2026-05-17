@@ -4,6 +4,50 @@
 
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+<style>
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.5); /* Black w/ opacity */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 600px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+</style>
 {% endblock %}
 
 {% block content %}
@@ -92,5 +136,53 @@
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
     </div>
 </section>
+
+<!-- Modal -->
+<div id="videoModal" class="modal" data-video-url="https://www.youtube.com/embed/zGStGRSiujg?autoplay=1">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="video-container">
+            <iframe id="videoFrame" width="560" height="315" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('videoModal');
+    const btn = document.querySelector('.hero-actions .btn-ghost');
+    const videoFrame = document.getElementById('videoFrame');
+
+    // Only proceed if we found the modal
+    if (modal) {
+        const closeBtn = modal.querySelector('.close-button');
+
+        if (btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const videoUrl = modal.getAttribute('data-video-url');
+                videoFrame.src = videoUrl;
+                modal.style.display = 'block';
+            });
+        }
+
+        if (closeBtn && videoFrame) {
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+                videoFrame.src = "";
+            });
+        }
+
+        if (videoFrame) {
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    videoFrame.src = "";
+                }
+            });
+        }
+    }
+});
+</script>
 
 {% endblock %}
