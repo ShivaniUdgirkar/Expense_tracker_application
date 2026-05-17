@@ -1,0 +1,230 @@
+/* Landing Page Specific Styles */
+
+/* Hero Section Updates */
+.hero {
+    padding: 6rem 2rem 5rem;
+    gap: 5rem;
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+}
+
+.hero > .hero-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: inherit;
+    padding: 0 1rem;
+}
+
+.hero-visual {
+    max-width: 420px;
+    margin: 2rem auto 0 auto;
+}
+
+@media (min-width: 900px) {
+    .hero > .hero-inner {
+        padding: 0;
+    }
+}
+
+.hero-badge {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-title em {
+    color: var(--accent-2);
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.hero-actions .btn-primary,
+.hero-actions .btn-ghost {
+    padding: 0.75rem 1.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero-actions .btn-primary:hover {
+    background: var(--accent-2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hero-actions .btn-ghost:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Mock Card Styles */
+.mock-card {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    background: linear-gradient(135deg, var(--paper-card) 0%, var(--paper-warm) 100%);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.mock-card-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.mock-label {
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+}
+
+.mock-total {
+    font-size: 2.25rem;
+    font-weight: 700;
+    background: linear-gradient(to right, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mock-bars {
+    gap: 1.25rem;
+}
+
+.mock-bar-row {
+    grid-template-columns: 70px 1fr 60px;
+    gap: 0.875rem;
+    align-items: center;
+}
+
+.mock-cat {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.mock-bar-track {
+    height: 8px;
+    background: var(--border-soft);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mock-bar {
+    border-radius: 4px;
+    background: linear-gradient(to right, var(--accent), var(--accent-2));
+    transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mock-bar-2 { background: linear-gradient(to right, var(--accent-2), #d4a342); }
+.mock-bar-3 { background: linear-gradient(to right, #5b7fa6, #4a6a8c); }
+.mock-bar-4 { background: linear-gradient(to right, #8b5e83, #6f4a68); }
+
+.mock-amt {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    min-width: 55px;
+    text-align: right;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .hero {
+        padding: 4rem 1.5rem 3rem;
+        gap: 3rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 8vw, 3.5rem);
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-ghost {
+        flex: 1 1 220px;
+        margin: 0.5rem;
+    }
+
+    .mock-card {
+        max-width: 100%;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 3rem 1rem 2rem;
+    }
+
+    .hero-badge {
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 10vw, 2.8rem);
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+        gap: 1rem;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-ghost {
+        padding: 0.65rem 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    .mock-card {
+        padding: 1.5rem;
+    }
+
+    .mock-total {
+        font-size: 1.75rem;
+    }
+
+    .mock-label,
+    .mock-cat,
+    .mock-amt {
+        font-size: 0.8rem;
+    }
+}
