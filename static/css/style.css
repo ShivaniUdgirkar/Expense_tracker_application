@@ -22,7 +22,7 @@
     --font-display: 'DM Serif Display', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
 
-    --max-width: 1200px;
+    --max-width: 1400px;
     --auth-width: 440px;
 
     --radius-sm: 6px;
@@ -351,7 +351,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .cta-inner {
-    max-width: 560px;
+    max-width: 700px;
     margin: 0 auto;
 }
 
@@ -367,8 +367,17 @@ a { color: inherit; text-decoration: none; }
 }
 
 .terms-inner {
-    max-width: var(--max-width);
+    max-width: 800px;
     margin: 0 auto;
+}
+
+.terms h1,
+.terms h2 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.3;
 }
 
 .cta-title {
